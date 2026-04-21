@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mock Profiles – QA Test Page</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f3f2ef;
+      padding: 24px;
+    }
+    h1 { text-align: center; margin-bottom: 20px; color: #333; }
+    p.note {
+      text-align: center; font-size: 13px; color: #666;
+      margin-bottom: 24px;
+    }
+
+    /* ---- Profile Card Grid ---- */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .profile-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .avatar {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: #89b4fa;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; color: #fff; font-weight: bold;
+    }
+    .profile-name {
+      font-size: 16px; font-weight: 600; color: #1e1e2e;
+    }
+    .profile-title {
+      font-size: 13px; color: #666; text-align: center;
+    }
+    .profile-card a {
+      font-size: 12px; color: #0a66c2; text-decoration: none;
+    }
+    .profile-card a:hover { text-decoration: underline; }
+
+    /* ---- Buttons ---- */
+    .btn-connect {
+      padding: 8px 22px;
+      border: none;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #0a66c2;
+      color: #fff;
+      transition: background 0.2s;
+    }
+    .btn-connect:hover { background: #004182; }
+    .btn-connect.clicked {
+      background: #aaa;
+      cursor: default;
+    }
+
+    /* ---- Log ---- */
+    #log {
+      max-width: 900px;
+      margin: 30px auto 0;
+      padding: 12px;
+      background: #1e1e2e;
+      color: #a6e3a1;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 12px;
+      min-height: 60px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧪 Mock Profile Page – QA Test</h1>
+  <p class="note">
+    This page simulates profile cards with "Connect" / "Add" buttons.<br />
+    Open the QA Profile Scanner extension popup and test each feature here.
+  </p>
+
+  <div class="cards">
+    <!-- Card 1 -->
+    <article class="profile-card">
+      <div class="avatar">AS</div>
+      <span class="profile-name">Alice Smith</span>
+      <span class="profile-title">Frontend Engineer at Acme</span>
+      <a href="https://example.com/in/alice-smith">View Profile</a>
+      <button class="btn-connect" aria-label="Connect with Alice Smith">Connect</button>
+    </article>
+
+    <!-- Card 2 -->
+    <article class="profile-card">
+      <div class="avatar">BJ</div>
+      <span class="profile-name">Bob Johnson</span>
+      <span class="profile-title">Product Manager at Globex</span>
+      <a href="https://example.com/in/bob-johnson">View Profile</a>
+      <button class="btn-connect" aria-label="Add Bob Johnson">Add</button>
+    </article>
+
+    <!-- Card 3 -->
+    <article class="profile-card">
+      <div class="avatar">CL</div>
+      <span class="profile-name">Carol Lee</span>
+      <span class="profile-title">Data Scientist at Initech</span>
+      <a href="https://example.com/in/carol-lee">View Profile</a>
+      <button class="btn-connect" aria-label="Connect with Carol Lee">Connect</button>
+    </article>
+
+    <!-- Card 4 -->
+    <article class="profile-card">
+      <div class="avatar">DW</div>
+      <span class="profile-name">David Williams</span>
+      <span class="profile-title">DevOps Engineer at Umbrella</span>
+      <a href="https://example.com/in/david-williams">View Profile</a>
+      <button class="btn-connect" aria-label="Add David Williams">Add</button>
+    </article>
+
+    <!-- Card 5 -->
+    <article class="profile-card">
+      <div class="avatar">EM</div>
+      <span class="profile-name">Eva Martinez</span>
+      <span class="profile-title">UX Designer at Stark Industries</span>
+      <a href="https://example.com/in/eva-martinez">View Profile</a>
+      <button class="btn-connect" aria-label="Connect with Eva Martinez">Connect</button>
+    </article>
+
+    <!-- Card 6 -->
+    <article class="profile-card">
+      <div class="avatar">FK</div>
+      <span class="profile-name">Frank Kim</span>
+      <span class="profile-title">QA Lead at Wayne Enterprises</span>
+      <a href="https://example.com/in/frank-kim">View Profile</a>
+      <button class="btn-connect" aria-label="Add Frank Kim">Add</button>
+    </article>
+  </div>
+
+  <!-- Click log so you can see what the extension clicked -->
+  <div id="log">Click log:\n</div>
+
+  <script>
+    // Listen for clicks on Connect/Add buttons and log them
+    document.querySelectorAll(".btn-connect").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const card = btn.closest(".profile-card");
+        const name = card ? card.querySelector(".profile-name").textContent : "Unknown";
+        btn.textContent = "Pending";
+        btn.classList.add("clicked");
+
+        const log = document.getElementById("log");
+        const ts = new Date().toLocaleTimeString();
+        log.textContent += `[${ts}] Clicked "${btn.getAttribute("aria-label")}" for ${name}\n`;
+      });
+    });
+  </script>
+</body>
+</html>

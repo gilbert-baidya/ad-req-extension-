@@ -1,0 +1,23 @@
+/* ============================================================
+   QA Profile Scanner – Injected Styles
+   ============================================================ */
+
+/* Green outline marks a detected Add/Connect button */
+.__qa-highlight {
+  outline: 3px solid #00e676 !important;
+  outline-offset: 2px;
+  transition: outline 0.2s ease;
+}
+
+/* Orange outline marks a button that was already clicked */
+.__qa-clicked {
+  outline: 3px solid #ff9800 !important;
+  outline-offset: 2px;
+  transition: outline 0.2s ease;
+}
+
+/* Light blue outline marks detected profile cards */
+.__qa-card-highlight {
+  outline: 2px dashed #42a5f5 !important;
+  outline-offset: 3px;
+}

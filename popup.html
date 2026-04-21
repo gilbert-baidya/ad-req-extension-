@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>QA Profile Scanner</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 380px;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #1e1e2e;
+      color: #cdd6f4;
+      padding: 14px;
+    }
+    h3 { font-size: 15px; text-align: center; margin-bottom: 10px; color: #89b4fa; }
+
+    /* --- Tabs --- */
+    .tabs { display: flex; gap: 4px; margin-bottom: 10px; }
+    .tab {
+      flex: 1; padding: 8px; text-align: center; font-size: 12px; font-weight: 700;
+      border: none; border-radius: 6px 6px 0 0; cursor: pointer;
+      background: #313244; color: #6c7086;
+    }
+    .tab.active { background: #45475a; color: #cdd6f4; }
+
+    /* --- Panels --- */
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* --- Buttons --- */
+    button.action {
+      display: block; width: 100%; padding: 10px; margin-bottom: 5px;
+      border: none; border-radius: 6px; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: opacity 0.2s;
+    }
+    button.action:hover { opacity: 0.85; }
+    button.action:disabled { opacity: 0.35; cursor: not-allowed; }
+    .btn-scan      { background: #89b4fa; color: #1e1e2e; }
+    .btn-highlight { background: #a6e3a1; color: #1e1e2e; }
+    .btn-collect   { background: #f9e2af; color: #1e1e2e; }
+    .btn-click     { background: #fab387; color: #1e1e2e; }
+    .btn-auto      { background: #f5c2e7; color: #1e1e2e; }
+    .btn-stop      { background: #f38ba8; color: #1e1e2e; font-weight: 800; }
+    .btn-export    { background: #cba6f7; color: #1e1e2e; }
+
+    /* --- Settings --- */
+    .field { margin: 6px 0; font-size: 12px; }
+    .field label { display: block; margin-bottom: 3px; color: #a6adc8; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 6px; border-radius: 4px;
+      border: 1px solid #45475a; background: #313244; color: #cdd6f4;
+      font-size: 12px; font-family: inherit;
+    }
+    .field textarea { height: 120px; resize: vertical; line-height: 1.5; }
+    .row { display: flex; gap: 8px; }
+    .row .field { flex: 1; }
+    .field input[type="checkbox"] { width: 16px; height: 16px; vertical-align: middle; }
+    .inline-label { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: #a6adc8; }
+
+    /* --- Status --- */
+    #statusArea {
+      margin-top: 8px; padding: 10px; background: #313244;
+      border-radius: 6px; font-size: 11px; min-height: 50px;
+      white-space: pre-wrap; line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <h3>🔍 QA Profile Scanner v2</h3>
+
+  <!-- Tab bar -->
+  <div class="tabs">
+    <button class="tab active" data-tab="auto">🚀 Auto Run</button>
+    <button class="tab" data-tab="manual">🔧 Manual</button>
+    <button class="tab" data-tab="settings">⚙️ Settings</button>
+  </div>
+
+  <!-- ====== AUTO RUN PANEL ====== -->
+  <div id="panel-auto" class="panel active">
+    <div class="field">
+      <label>🔑 Search Keywords (one per line):</label>
+      <textarea id="keywords">Software Engineer Bangladesh
+Software Developer Bangladesh
+QA Engineer Bangladesh
+QA Analyst Bangladesh
+SDET Bangladesh
+AI Engineer Bangladesh
+Machine Learning Engineer Bangladesh
+AI Manager Bangladesh
+Engineering Manager AI Bangladesh
+Data Scientist Bangladesh
+Full Stack Developer Bangladesh
+DevOps Engineer Bangladesh
+Software Engineer USA
+QA Engineer USA
+AI Engineer USA</textarea>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>📍 Location Filter:</label>
+        <select id="location">
+          <option value="103644278">🇺🇸 United States</option>
+          <option value="106471370">🇧🇩 Bangladesh</option>
+          <option value="">🌍 No filter</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>📄 Pages per keyword:</label>
+        <input type="number" id="pagesPerKw" value="5" min="1" max="100" />
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>⏱ Delay between clicks (ms):</label>
+        <input type="number" id="clickDelay" value="5000" min="1000" max="30000" step="500" />
+      </div>
+      <div class="field">
+        <label>⏳ Delay between keywords (s):</label>
+        <input type="number" id="kwDelay" value="45" min="10" max="300" step="5" />
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label>🔢 Max clicks per page:</label>
+        <input type="number" id="maxClicksPage" value="10" min="1" max="25" />
+      </div>
+      <div class="field">
+        <label>🛡️ Daily limit (total):</label>
+        <input type="number" id="dailyLimit" value="80" min="10" max="200" />
+      </div>
+    </div>
+
+    <button id="autoRunBtn" class="action btn-auto">🚀 Auto Search &amp; Connect</button>
+    <button id="stopAllBtn" class="action btn-stop" disabled>🛑 STOP EVERYTHING</button>
+  </div>
+
+  <!-- ====== MANUAL PANEL ====== -->
+  <div id="panel-manual" class="panel">
+    <button id="scanBtn" class="action btn-scan">📡 Scan Page</button>
+    <button id="highlightBtn" class="action btn-highlight">🟢 Highlight Connect Buttons</button>
+    <button id="collectBtn" class="action btn-collect">📋 Collect Profile Links</button>
+    <button id="clickBtn" class="action btn-click">👆 Click Add / Connect</button>
+    <button id="stopBtn" class="action btn-stop" disabled>🛑 STOP</button>
+    <div class="field" style="margin-top:8px">
+      <label class="inline-label">
+        <input type="checkbox" id="autoPaginate" checked /> Auto next page
+      </label>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>Export format:</label>
+        <select id="formatSelect">
+          <option value="json">JSON</option>
+          <option value="csv">CSV</option>
+        </select>
+      </div>
+    </div>
+    <button id="exportBtn" class="action btn-export">💾 Export Results</button>
+  </div>
+
+  <!-- ====== SETTINGS PANEL ====== -->
+  <div id="panel-settings" class="panel">
+    <p style="font-size:12px; color:#a6adc8; margin-bottom:10px;">
+      💡 Tips for staying safe:
+    </p>
+    <ul style="font-size:11px; color:#a6adc8; padding-left:16px; line-height:1.6;">
+      <li>Keep click delay ≥ 5000ms (5 sec)</li>
+      <li>Keep daily limit ≤ 80 (LinkedIn soft cap ~100/week)</li>
+      <li>Use 30-60s between keywords</li>
+      <li>Don't run more than 15-20 keywords per session</li>
+      <li>Take breaks — don't run for hours straight</li>
+      <li>If you see "weekly invite limit", stop for 48h</li>
+    </ul>
+    <div class="field" style="margin-top:12px;">
+      <label>📊 Today's sent count:</label>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span id="todayCount" style="font-size:20px;font-weight:700;color:#a6e3a1;">0</span>
+        <button id="resetCountBtn" class="action btn-highlight" style="width:auto;padding:6px 12px;">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="statusArea">Ready. Choose Auto Run or Manual mode.</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
